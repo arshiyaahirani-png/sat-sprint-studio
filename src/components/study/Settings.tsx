@@ -10,6 +10,7 @@ import {
 } from '@/lib/notifications';
 import { daysUntil, DEFAULT_PROGRESS, type Profile, type ProgressState } from '@/lib/storage';
 import { buildPlan } from '@/lib/plan';
+import { resetSkillAccuracy } from '@/lib/weak-spots';
 
 interface Props {
   profile: Profile;
@@ -43,6 +44,7 @@ export function Settings({ profile, setProfile, progress, saveProgress, notifPre
 
   const resetData = () => {
     if (!window.confirm('Reset all progress, goals, and mistakes? Your profile stays.')) return;
+    resetSkillAccuracy();
     saveProgress({ ...structuredClone(DEFAULT_PROGRESS), remindersEnabled: progress.remindersEnabled, desmosRewarded: [] });
   };
 
