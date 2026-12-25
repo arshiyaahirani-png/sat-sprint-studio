@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SAT Sprint architecture
+- Keep the imported study screens on TanStack file routes and the shared navigation in the root layout, so study URLs are shareable.
+- Store study state in owner-protected Lovable Cloud rows; use anonymous authenticated sessions to preserve the original no-login experience, and browser storage only for authentication and one-time legacy reads.
+- Centralize XP and streak mutations in `src/lib/progression.ts` so question, trick and mistake rewards stay idempotent and testable.
+- Use the official Desmos API behind a browser-only loader; retain the external calculator fallback and support `VITE_DESMOS_API_KEY` for the owner's production key.
