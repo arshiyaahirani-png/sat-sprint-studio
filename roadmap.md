@@ -1,7 +1,7 @@
-# SAT Sprint updates
-- [ ] Import the uploaded app and preserve its study screens.
-- [ ] Launch real questions from every practice entry; correct generators and save mistakes.
-- [ ] Embed Desmos and all five expression presets.
-- [ ] Add level progression, durable XP, and level-up feedback.
-- [ ] Fix Dashboard notification layout and check desktop/mobile.
-- [ ] Replace logo and install icons with the original cat illustration (waiting for upload).
+# SAT Sprint Studio upgrade
+- [ ] Add shared profile fields, gated Welcome flow, and synchronized Settings.
+- [ ] Add personalized dashboard, adaptive checklist, and portfolio/JSON export.
+- [ ] Add automatic domain tagging for pasted mistakes.
+- [ ] Add the searchable official Desmos shortcuts library.
+- [ ] Add an authenticated AI tutor drawer with a clearly labeled fallback.
+- [ ] Verify rules, desktop/mobile interactions, saved state, exports, and tutor.

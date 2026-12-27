@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles, BookOpen, FlaskConical, Check, Bell, Send, Flame,
 import { useMemo, useState } from 'react';
 import { useStudy } from './StudyProvider';
 import { LevelProgress } from './LevelProgress';
+import { AdaptiveSprint } from './AdaptiveSprint';
 import { ShareProgressCard } from './ShareProgressCard';
 import { daysUntil, todayStr } from '@/lib/storage';
 import { fireBrowserNotification } from '@/lib/notifications';
@@ -30,7 +31,7 @@ export function Dashboard() {
   const minutes = sessions.reduce((sum, s) => sum + s.minutes, 0);
   const goal = progress.goals.find((g) => g.date === today);
   const topics = goal?.topics ?? ['Linear Equations', 'Words in Context'];
-  const target = goal?.minutes ?? 30;
+  const target = profile.dailyMinutes;
   const counts: Record<string, number> = {};
   for (const s of progress.sessions) counts[s.date] = (counts[s.date] ?? 0) + s.minutes;
 
@@ -73,7 +74,7 @@ export function Dashboard() {
           <div className="eyebrow">
             <span className="tiny-sun">✦</span> A FRESH START, EVERY DAY
           </div>
-          <h1>Let’s make a little progress.</h1>
+          <h1>{profile.name ? `A little closer, ${profile.name}.` : 'Let’s make a little progress.'}</h1>
           <p>Your goals are big. Your next step doesn’t have to be.</p>
         </div>
         <div className="date-chip">
@@ -111,6 +112,8 @@ export function Dashboard() {
           </span>
         </div>
       </section>
+      <div className="studio-kpis"><section className="bento"><span>Score Gap</span><strong>{profile.currentScore === 0 ? 'First SAT ahead' : Math.max(0, profile.targetScore-profile.currentScore)}</strong><small>{profile.currentScore === 0 ? 'Take a diagnostic to find your baseline' : `${profile.currentScore} → ${profile.targetScore}`}</small></section><section className="bento"><span>Focus Area</span><strong>{profile.weakestSection}</strong><small>Your personalized starting point</small></section><section className="bento"><span>Daily Sprint</span><strong>{profile.dailyMinutes} min</strong><small>A little time, intentionally spent</small></section><section className="bento"><span>Shortcuts & Drills</span><strong>{progress.shortcutChecks.length + progress.desmosChecks.length + progress.sessions.reduce((n,s)=>n+s.total,0)}</strong><small>Learned shortcuts, tricks & answered questions</small></section></div>
+      <AdaptiveSprint/>
       <div className="metrics-row">
         <section className="metric-card">
           <div className="metric-symbol pink">

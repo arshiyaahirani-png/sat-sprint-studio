@@ -14,6 +14,7 @@ import { Route as DesmosRouteImport } from './routes/desmos'
 import { Route as MistakesRouteImport } from './routes/mistakes'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShortcutsRouteImport } from './routes/shortcuts'
 import { Route as StatsRouteImport } from './routes/stats'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShortcutsRoute = ShortcutsRouteImport.update({
+  id: '/shortcuts',
+  path: '/shortcuts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatsRoute = StatsRouteImport.update({
   id: '/stats',
   path: '/stats',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/mistakes': typeof MistakesRoute
   '/practice': typeof PracticeRoute
   '/settings': typeof SettingsRoute
+  '/shortcuts': typeof ShortcutsRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/mistakes': typeof MistakesRoute
   '/practice': typeof PracticeRoute
   '/settings': typeof SettingsRoute
+  '/shortcuts': typeof ShortcutsRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRoutesById {
@@ -70,14 +78,28 @@ export interface FileRoutesById {
   '/mistakes': typeof MistakesRoute
   '/practice': typeof PracticeRoute
   '/settings': typeof SettingsRoute
+  '/shortcuts': typeof ShortcutsRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/desmos' | '/mistakes' | '/practice' | '/settings' | '/stats'
+    | '/'
+    | '/desmos'
+    | '/mistakes'
+    | '/practice'
+    | '/settings'
+    | '/shortcuts'
+    | '/stats'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/desmos' | '/mistakes' | '/practice' | '/settings' | '/stats'
+  to:
+    | '/'
+    | '/desmos'
+    | '/mistakes'
+    | '/practice'
+    | '/settings'
+    | '/shortcuts'
+    | '/stats'
   id:
     | '__root__'
     | '/'
@@ -85,6 +107,7 @@ export interface FileRouteTypes {
     | '/mistakes'
     | '/practice'
     | '/settings'
+    | '/shortcuts'
     | '/stats'
   fileRoutesById: FileRoutesById
 }
@@ -94,6 +117,7 @@ export interface RootRouteChildren {
   MistakesRoute: typeof MistakesRoute
   PracticeRoute: typeof PracticeRoute
   SettingsRoute: typeof SettingsRoute
+  ShortcutsRoute: typeof ShortcutsRoute
   StatsRoute: typeof StatsRoute
 }
 
@@ -134,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shortcuts': {
+      id: '/shortcuts'
+      path: '/shortcuts'
+      fullPath: '/shortcuts'
+      preLoaderRoute: typeof ShortcutsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stats': {
       id: '/stats'
       path: '/stats'
@@ -150,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   MistakesRoute: MistakesRoute,
   PracticeRoute: PracticeRoute,
   SettingsRoute: SettingsRoute,
+  ShortcutsRoute: ShortcutsRoute,
   StatsRoute: StatsRoute,
 }
 export const routeTree = rootRouteImport

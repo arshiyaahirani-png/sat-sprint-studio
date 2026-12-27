@@ -53,6 +53,7 @@ export function Settings({ profile, setProfile, progress, saveProgress, notifPre
       <div className="bento">
         <h2 className="font-display text-lg font-bold mb-4">Profile & Study Plan</h2>
         <ProfileFormFields profile={profile} setProfile={setProfile} />
+        <button className="btn-ghost mt-4" onClick={()=>setProfile({...profile,onboarded:false})}>Re-open Welcome Flow</button>
         <p className="text-sm text-muted-foreground mt-4 font-semibold">
           {profile.examDate
             ? `${days > 0 ? `${days} days until your exam` : 'Exam day is here — good luck!'} · plan spans ${progress.goals.length} days`
@@ -72,6 +73,11 @@ export function Settings({ profile, setProfile, progress, saveProgress, notifPre
         </button>
       </div>
 
+      <div className="bento">
+        <h2 className="font-display text-lg font-bold mb-4">AI SAT Tutor</h2>
+        <label className="studio-field"><span>Tutor Endpoint</span><input className="studio-input" value={profile.tutorEndpoint} placeholder="/api/sat-tutor" onChange={e=>setProfile({...profile,tutorEndpoint:e.target.value})}/></label>
+        <p className="studio-help">The built-in tutor uses /api/sat-tutor with keys kept securely on the server. Only endpoints on this website are allowed; leave blank for a local study guide. Custom endpoints must accept question, profile, recentMistakes and history, and return a response string.</p>
+      </div>
       <div className="bento">
         <h2 className="font-display text-lg font-bold mb-4 flex items-center gap-2"><Bell size={18} /> Notification Categories</h2>
         <div className="grid gap-2.5">

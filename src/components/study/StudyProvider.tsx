@@ -45,6 +45,9 @@ function normalizeProgress(value: Json): ProgressState {
     mistakes: Array.isArray(data['mistakes']) ? data['mistakes'] : [],
     xp: typeof data['xp'] === 'number' ? Math.max(0, data['xp']) : 0,
     desmosChecks: Array.isArray(data['desmosChecks']) ? data['desmosChecks'] : [],
+    shortcutChecks: Array.isArray(data['shortcutChecks']) ? data['shortcutChecks'] : [],
+    taggedMistakes: Array.isArray(data['taggedMistakes']) ? data['taggedMistakes'] : [],
+    sprintChecks: data['sprintChecks'] && typeof data['sprintChecks'] === 'object' && !Array.isArray(data['sprintChecks']) ? data['sprintChecks'] : {},
   } as ProgressState;
 }
 
@@ -57,16 +60,6 @@ function readLocalJson(key: string): Json {
     return JSON.parse(localStorage.getItem(key) ?? '{}') as Json;
   } catch {
     return {};
-  }
-}
-
-function writeLocalState(state: Pick<State, 'profile' | 'progress' | 'prefs'>) {
-  try {
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(state.progress));
-    localStorage.setItem(NOTIF_KEY, JSON.stringify(state.prefs));
-  } catch {
-    // Ignore quota or storage access errors
   }
 }
 
@@ -84,7 +77,7 @@ let initialization: Promise<State> | undefined;
 
 async function initialize(): Promise<State> {
   if (!SUPABASE_CONFIGURED) {
-    return loadLocalState();
+    throw new Error('Your private study space is not configured.');
   }
   const sessionResult = await supabase.auth.getSession();
   const { error } = sessionResult;
@@ -150,8 +143,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
 
   const persist = async () => {
     if (!SUPABASE_CONFIGURED) {
-      if (current.current) writeLocalState(current.current);
-      setSaveError(false);
+      setSaveError(true);
       return;
     }
     if (working.current || !current.current) return;
@@ -207,7 +199,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       });
     }
     if (!SUPABASE_CONFIGURED) {
-      writeLocalState(next);
+      setSaveError(true);
       return;
     }
     pending.current = true;

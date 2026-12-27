@@ -1,4 +1,10 @@
+export type WeakestSection = 'Math' | 'Reading & Writing' | 'Both Equally';
+
 export interface Profile {
+  name: string;
+  weakestSection: WeakestSection;
+  dailyMinutes: number;
+  tutorEndpoint: string;
   examDate: string; // YYYY-MM-DD
   currentScore: number;
   targetScore: number;
@@ -55,7 +61,14 @@ export interface SessionRecord {
   desmosFaster?: boolean;
 }
 
+export interface TaggedMistake {
+  id: string; date: string; question: string; notes: string; domain: string; strategy: string; resolved: boolean;
+}
+
 export interface ProgressState {
+  sprintChecks: Record<string, string[]>;
+  shortcutChecks: string[];
+  taggedMistakes: TaggedMistake[];
   goals: DayGoal[];
   mistakes: Mistake[];
   sessions: SessionRecord[];
@@ -70,7 +83,11 @@ export interface ProgressState {
 }
 
 export const DEFAULT_PROFILE: Profile = {
-  examDate: '',
+  name: '',
+  weakestSection: 'Both Equally',
+  dailyMinutes: 30,
+  tutorEndpoint: '/api/sat-tutor',
+  examDate: '2027-03-13',
   currentScore: 900,
   targetScore: 1400,
   reminderTime: '18:00',
@@ -80,6 +97,9 @@ export const DEFAULT_PROFILE: Profile = {
 };
 
 export const DEFAULT_PROGRESS: ProgressState = {
+  sprintChecks: {},
+  shortcutChecks: [],
+  taggedMistakes: [],
   goals: [],
   mistakes: [],
   sessions: [],

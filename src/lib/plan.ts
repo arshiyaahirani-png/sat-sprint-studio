@@ -38,7 +38,7 @@ export function buildPlan(profile: Profile): DayGoal[] {
   const daysLeft = Math.max(daysUntil(profile.examDate), 7);
   const goals: DayGoal[] = [];
   // Start from today, work forward; daily minutes adapt to how far out the exam is.
-  const dailyMinutes = daysLeft > 120 ? 30 : daysLeft > 45 ? 45 : 60;
+  const dailyMinutes = profile.dailyMinutes;
   for (let i = 0; i < daysLeft; i++) {
     const date = addDays(todayStr(), i);
     const t1 = ALL_TOPICS.find((t) => t.id === PLAN_ROTATION[i % PLAN_ROTATION.length]);
