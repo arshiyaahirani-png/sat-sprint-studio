@@ -101,18 +101,25 @@ export function Part5StudioAndAgent({
     setError(null);
 
     try {
-      const response = await fetch('/.netlify/functions/doubt-agent', {
+      const miraRequest = activePersona === 'mira';
+      const response = await fetch(
+        miraRequest ? '/api/chat' : '/.netlify/functions/doubt-agent',
+        {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          persona: activePersona,
-          topic,
-          question: trimmed,
-          history: nextHistory.slice(-8).map((message) => ({
-            role: message.sender === 'user' ? 'user' : 'assistant',
-            content: message.text,
-          })),
-        }),
+        body: JSON.stringify(
+          miraRequest
+            ? { message: trimmed }
+            : {
+                persona: activePersona,
+                topic,
+                question: trimmed,
+                history: nextHistory.slice(-8).map((message) => ({
+                  role: message.sender === 'user' ? 'user' : 'assistant',
+                  content: message.text,
+                })),
+              },
+        ),
       });
       const data = await response.json() as AgentReply;
       if (!response.ok) throw new Error(data.error || 'Doubt agent request failed.');
