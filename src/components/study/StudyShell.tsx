@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { LayoutDashboard, BookOpen, ChartNoAxesCombined, NotebookPen, FlaskConical, Settings, Flame, ArrowUpRight, CloudCheck, LoaderCircle, Keyboard, MessageCircle } from 'lucide-react';
+import { LayoutDashboard, BookOpen, ChartNoAxesCombined, NotebookPen, FlaskConical, Settings, Flame, ArrowUpRight, CloudCheck, LoaderCircle, Keyboard, MessageCircle, Zap } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { OnboardingModal } from './Onboarding';
 import { buildPlan } from '@/lib/plan';
@@ -11,6 +11,7 @@ import { LevelProgress } from './LevelProgress';
 const NAV = [
   { to: '/', name: 'Dashboard', icon: LayoutDashboard },
   { to: '/practice', name: 'Practice', icon: BookOpen },
+  { to: '/sprint', name: 'Micro-Sprint', icon: Zap },
   { to: '/desmos', name: 'Desmos Lab', icon: FlaskConical },
   { to: '/shortcuts', name: 'Shortcuts', icon: Keyboard },
   { to: '/mistakes', name: 'Mistake Log', icon: NotebookPen },

@@ -63,3 +63,24 @@
 .share-card-footer p{font-size:10px;color:var(--muted-foreground);margin:0}
 .share-btn{white-space:nowrap;flex-shrink:0}
 @media(max-width:560px){.weak-spot-item{flex-wrap:wrap}.weak-spot-btn{width:100%;margin-top:6px}.share-preview-stats{grid-template-columns:1fr}.share-card-footer{flex-direction:column;align-items:stretch;text-align:center}.share-btn{width:100%}}
+.sprint-tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sprint-tabs .subject-toggle{flex-wrap:wrap}
+.sprint-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.sprint-exam-form{display:grid;grid-template-columns:minmax(160px,2fr) repeat(2,minmax(110px,1fr)) auto;gap:10px;margin-bottom:16px}
+.sprint-exam-form input{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px 12px;color:var(--foreground)}
+.mistake-answer{margin:10px 0 0;color:var(--muted-foreground);font-size:13px}
+.mistake-answer strong{color:var(--foreground)}
+@media(max-width:720px){.sprint-tabs{align-items:flex-start;flex-direction:column}.sprint-exam-form{grid-template-columns:1fr 1fr}.sprint-exam-form input:first-child{grid-column:1/-1}.sprint-exam-form button{grid-column:1/-1}}
+.tutor-dialog{max-width:min(760px,calc(100vw - 28px));width:760px;padding:0;border:0;background:transparent;box-shadow:none}
+.tutor-persona-studio{display:flex;flex-direction:column;gap:12px;border:1px solid var(--border);border-radius:20px;background:var(--card);padding:18px;color:var(--foreground);box-shadow:var(--shadow-bentoLg)}
+.tutor-persona-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.tutor-persona-current{display:flex;align-items:center;gap:10px}.tutor-persona-current>img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.tutor-persona-name{display:flex;align-items:center;gap:8px}.tutor-persona-name h2{font-size:18px;margin:0}.tutor-persona-name span{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--secondary);color:var(--muted-foreground)}.tutor-persona-current p{font-size:12px;margin:2px 0 0;color:var(--muted-foreground)}
+.tutor-persona-switcher{display:flex;gap:7px}.tutor-persona-switcher button{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:11px;background:var(--muted);color:var(--muted-foreground);padding:7px 9px;font-size:12px}.tutor-persona-switcher button.active{border-color:var(--primary);background:var(--accent);color:var(--foreground)}.tutor-persona-switcher img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.tutor-topic{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-foreground)}.tutor-topic span{font-weight:800}.tutor-topic input,.tutor-composer input{flex:1;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--muted);color:var(--foreground);padding:9px 11px}
+.tutor-message-list{display:flex;flex-direction:column;gap:9px;min-height:170px;max-height:420px;overflow-y:auto;border-radius:14px;background:var(--muted);padding:12px}
+.tutor-message{display:flex;align-items:flex-start;gap:8px}.tutor-message.from-user{flex-direction:row-reverse}.tutor-message>img{width:32px;height:32px;border-radius:50%;object-fit:cover}.tutor-message-bubble{max-width:82%;border:1px solid var(--border);border-radius:16px;background:var(--card);padding:9px 12px;font-size:13px;line-height:1.55;white-space:pre-wrap}.from-user .tutor-message-bubble{border:0;background:var(--primary);color:var(--primary-foreground)}.tutor-message-bubble small{display:block;margin-top:4px;font-size:9px;opacity:.65}
+.tutor-thinking,.tutor-error{font-size:12px;color:var(--muted-foreground)}.tutor-error{border:1px solid color-mix(in oklab,var(--destructive) 35%,transparent);border-radius:10px;background:color-mix(in oklab,var(--destructive) 8%,var(--card));color:var(--destructive);padding:8px 10px}
+.tutor-composer{display:flex;gap:8px}.tutor-composer .btn-primary{white-space:nowrap}
+@media(max-width:640px){.tutor-persona-header{align-items:flex-start;flex-direction:column}.tutor-persona-switcher{width:100%}.tutor-persona-switcher button{flex:1;justify-content:center}.tutor-topic{align-items:flex-start;flex-direction:column}.tutor-topic input{width:100%}.tutor-composer{align-items:stretch}.tutor-composer input{width:100%}}
+.tutor-reaction{display:inline-block;margin-top:4px;border-radius:999px;background:var(--secondary);padding:2px 7px;font-size:10px;font-weight:800;color:var(--muted-foreground)}.tutor-reaction-thinking{background:var(--sky)}.tutor-reaction-oops{background:var(--peach);color:var(--pink-ink)}.tutor-reaction-hype{background:var(--green);color:var(--green-ink)}

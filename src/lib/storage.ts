@@ -65,12 +65,22 @@ export interface TaggedMistake {
   id: string; date: string; question: string; notes: string; domain: string; strategy: string; resolved: boolean;
 }
 
+export interface PracticeExamRecord {
+  id: string;
+  label: string;
+  date: string;
+  rwScore: number;
+  mathScore: number;
+  notes?: string;
+}
+
 export interface ProgressState {
   sprintChecks: Record<string, string[]>;
   shortcutChecks: string[];
   taggedMistakes: TaggedMistake[];
   goals: DayGoal[];
   mistakes: Mistake[];
+  practiceExams: PracticeExamRecord[];
   sessions: SessionRecord[];
   streak: number;
   lastPracticeDate: string | null;
@@ -102,6 +112,7 @@ export const DEFAULT_PROGRESS: ProgressState = {
   taggedMistakes: [],
   goals: [],
   mistakes: [],
+  practiceExams: [],
   sessions: [],
   streak: 0,
   lastPracticeDate: null,

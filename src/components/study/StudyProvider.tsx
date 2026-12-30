@@ -43,6 +43,7 @@ function normalizeProgress(value: Json): ProgressState {
     goals: Array.isArray(data['goals']) ? data['goals'] : [],
     sessions: Array.isArray(data['sessions']) ? data['sessions'] : [],
     mistakes: Array.isArray(data['mistakes']) ? data['mistakes'] : [],
+    practiceExams: Array.isArray(data['practiceExams']) ? data['practiceExams'] : [],
     xp: typeof data['xp'] === 'number' ? Math.max(0, data['xp']) : 0,
     desmosChecks: Array.isArray(data['desmosChecks']) ? data['desmosChecks'] : [],
     shortcutChecks: Array.isArray(data['shortcutChecks']) ? data['shortcutChecks'] : [],

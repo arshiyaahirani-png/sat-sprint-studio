@@ -15,6 +15,7 @@ import { Route as MistakesRouteImport } from './routes/mistakes'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ShortcutsRouteImport } from './routes/shortcuts'
+import { Route as SprintRouteImport } from './routes/sprint'
 import { Route as StatsRouteImport } from './routes/stats'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const ShortcutsRoute = ShortcutsRouteImport.update({
   path: '/shortcuts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SprintRoute = SprintRouteImport.update({
+  id: '/sprint',
+  path: '/sprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatsRoute = StatsRouteImport.update({
   id: '/stats',
   path: '/stats',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeRoute
   '/settings': typeof SettingsRoute
   '/shortcuts': typeof ShortcutsRoute
+  '/sprint': typeof SprintRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/practice': typeof PracticeRoute
   '/settings': typeof SettingsRoute
   '/shortcuts': typeof ShortcutsRoute
+  '/sprint': typeof SprintRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/practice': typeof PracticeRoute
   '/settings': typeof SettingsRoute
   '/shortcuts': typeof ShortcutsRoute
+  '/sprint': typeof SprintRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/settings'
     | '/shortcuts'
+    | '/sprint'
     | '/stats'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/settings'
     | '/shortcuts'
+    | '/sprint'
     | '/stats'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/settings'
     | '/shortcuts'
+    | '/sprint'
     | '/stats'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   PracticeRoute: typeof PracticeRoute
   SettingsRoute: typeof SettingsRoute
   ShortcutsRoute: typeof ShortcutsRoute
+  SprintRoute: typeof SprintRoute
   StatsRoute: typeof StatsRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShortcutsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sprint': {
+      id: '/sprint'
+      path: '/sprint'
+      fullPath: '/sprint'
+      preLoaderRoute: typeof SprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stats': {
       id: '/stats'
       path: '/stats'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeRoute: PracticeRoute,
   SettingsRoute: SettingsRoute,
   ShortcutsRoute: ShortcutsRoute,
+  SprintRoute: SprintRoute,
   StatsRoute: StatsRoute,
 }
 export const routeTree = rootRouteImport
